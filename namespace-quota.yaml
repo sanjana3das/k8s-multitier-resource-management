@@ -1,27 +1,49 @@
 apiVersion: v1
 kind: Namespace
-metadata: 
+metadata:
   name: multitier-app
 
 ---
 
 apiVersion: v1
 kind: ResourceQuota
-metadata: 
+metadata:
   name: multitier-quota
   namespace: multitier-app
 
 spec:
-  hard:  #maximum allowed limits defined in hard
-    pods: "6" #max 6 pods can exit in namespace
-    requests.cpu: "1500m" #total req cpu cannot exeed 1500m =1.5 cpu core (all pods total)
-    requests.memory: "1.5Gi" #total req memory is 1.5Gib cannot exeed more than this
-    limits.cpu: "3" #min
-    limits.memory: "3Gi" #total memory limit for container
-    persistentvolumeclaims: "3" #max it can create 3pvc 
-    
+  hard:  # Maximum allowed resource limits
+    pods: "6" # Maximum 6 pods can exist in this namespace
+    requests.cpu: "1500m" # Total CPU requests of all pods cannot exceed 1500m (1.5 CPU cores)
+    requests.memory: "1.5Gi" # Total memory requests cannot exceed 1.5 GiB
+    limits.cpu: "3" # Total CPU limits cannot exceed 3 CPU cores
+    limits.memory: "3Gi" # Total memory limits of all containers cannot exceed 3 GiB
+    persistentvolumeclaims: "3" # A maximum of 3 PVCs can be created
 
-#concept
-#requests= for schduling containers needs atleast this  amount of resources (for container only)[Requests = Container ko minimum kitne resources chahiye]
-#limits= container can use maximum of this resources [Limits = Container maximum kitne resources use kar sakta hai]
-#Requests define the resources required for scheduling, whereas limits define the maximum resources a container can consume.
+# Concept
+# Requests = The minimum resources a container needs for scheduling.
+# Limits = The maximum resources a container can consume.
+# Requests define the resources required for scheduling, whereas limits define the maximum resources a container can consume.
+
+---
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: multitier-limitrange
+  namespace: multitier-app
+
+spec:
+  limits:
+  - default: # If CPU and memory limits are not defined, these default limits will be applied
+      cpu: "300m"
+      memory: "256Mi"
+    defaultRequest: # If CPU and memory requests are not defined, Kubernetes will use these default values
+      cpu: "150m"
+      memory: "128Mi"
+    type: Container # Applied to individual containers
+
+# Concept
+# ResourceQuota: Kubernetes ResourceQuota is used to restrict total resource consumption within a namespace.
+# LimitRange: Kubernetes LimitRange is used to define default, minimum, and maximum resource requests and limits for containers or pods.
+
