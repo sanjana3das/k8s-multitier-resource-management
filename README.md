@@ -9,7 +9,7 @@ The application consists of three tiers:
 1. **Frontend:** NGINX web server.
 2. **Backend:** FastAPI application.
 3. **Database:** MySQL 8.0.
-![Kubernetes Multi-Tier Management](images/arhitecture.png)
+![Kubernetes Multi-Tier](images/architecture.png)
 The application runs inside a dedicated Kubernetes namespace named `multitier-app`.
 
 Kubernetes ResourceQuota and LimitRange are used to control resource consumption and prevent workloads from consuming unlimited cluster resources.
