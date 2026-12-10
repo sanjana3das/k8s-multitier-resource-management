@@ -12,11 +12,16 @@ metadata:
   namespace: multitier-app
 
 spec:
-  hard: 
-    pods: "6" #max
-    requests.cpu: "1500m" #total req cpu
-    requests.memory: "1.5i" #total re memory
+  hard:  #maximum allowed limits defined in hard
+    pods: "6" #max 6 pods can exit in namespace
+    requests.cpu: "1500m" #total req cpu cannot exeed 1500m =1.5 cpu core (all pods total)
+    requests.memory: "1.5Gi" #total req memory is 1.5Gib cannot exeed more than this
     limits.cpu: "3" #min
-    limits.memory: "3Gi" #total memory limit
-    persistentvolumeclaims: "3" #max 3pvc 
+    limits.memory: "3Gi" #total memory limit for container
+    persistentvolumeclaims: "3" #max it can create 3pvc 
     
+
+#concept
+#requests= for schduling containers needs atleast this  amount of resources (for container only)[Requests = Container ko minimum kitne resources chahiye]
+#limits= container can use maximum of this resources [Limits = Container maximum kitne resources use kar sakta hai]
+#Requests define the resources required for scheduling, whereas limits define the maximum resources a container can consume.
