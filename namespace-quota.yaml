@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata: 
+  name: multitier-app
+
+---
+
+apiVersion: v1
+kind: ResourceQuota
+metadata: 
+  name: multitier-quota
+  namespace: multitier-app
+
+spec:
+  hard: 
+    pods: "6" #max
+    requests.cpu: "1500m" #total req cpu
+    requests.memory: "1.5i" #total re memory
+    limits.cpu: "3" #min
+    limits.memory: "3Gi" #total memory limit
+    persistentvolumeclaims: "3" #max 3pvc 
+    
