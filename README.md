@@ -252,9 +252,11 @@ The application resource configuration is designed as follows:
 | Memory Requests | 1536Mi | 640Mi | 896Mi |
 | CPU Limits | 3000m | 1500m | 1500m |
 | Memory Limits | 3072Mi | 1280Mi | 1792Mi |
-![Kubernetes Multi-Tier Resource Management](images/calculation.png)
+
 These are planned values based on the configured replica counts and resources. Actual usage should be verified from the cluster.
 
+
+![Kubernetes Multi-Tier Resource Management](images/calculation.png)
 Check actual usage:
 
 ```bash
